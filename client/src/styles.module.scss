@@ -412,68 +412,92 @@
     }
 
     .react-datepicker {
+      background: transparent;
       border: 0;
-      color: #444444;
-      font-size: 14px;
+      color: var(--pk-text);
       font-family: "Nunitoga", "Helvetica Neue", Arial, Helvetica, sans-serif;
-      padding-bottom: 8px;
+      font-size: 13px;
+      padding-bottom: 4px;
     }
 
     .react-datepicker__current-month,
     .react-datepicker-time__header {
-      color: #444;
-      font-weight: normal;
+      color: var(--pk-text);
       font-size: 14px;
+      font-weight: 600;
       line-height: 32px;
       padding-bottom: 4px;
       text-transform: capitalize;
     }
 
     .react-datepicker__header {
-      background: #fff;
+      background: transparent;
       border: 0;
       padding: 0;
     }
 
-    .react-datepicker__day-name,
+    .react-datepicker__day-names {
+      margin-top: 4px;
+    }
+
+    .react-datepicker__day-name {
+      color: var(--pk-text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 28px;
+      margin: 0;
+      text-transform: uppercase;
+      width: 40px;
+    }
+
     .react-datepicker__day,
     .react-datepicker__time-name {
-      color: #444;
+      border-radius: 8px;
+      color: var(--pk-text);
+      line-height: 34px;
+      margin: 1px 0;
+      outline: none;
       width: 40px;
-      margin: 0;
-      border-style: solid;
-      border-width: 0 0 1px 1px;
-      border-color: rgba(34, 36, 38, 0.15);
+
+      &:hover {
+        background: var(--pk-hover);
+        border-radius: 8px;
+      }
+    }
+
+    .react-datepicker__day--today {
+      color: var(--pk-accent);
+      font-weight: 700;
+    }
+
+    .react-datepicker__day--keyboard-selected {
+      background: var(--pk-accent-soft);
+      color: var(--pk-accent-text);
     }
 
     .react-datepicker__day--selected,
     .react-datepicker__day--in-selecting-range,
     .react-datepicker__day--in-range {
-      border-radius: 0;
+      background: var(--pk-accent);
       color: #fff;
-    }
 
-    .react-datepicker__day-names,
-    .react-datepicker__week {
-      border-right: 1px solid #c2ccd1;
-    }
-
-    .react-datepicker__day-names {
-      background: #ebeef0;
-      border-top: 1px solid #c2ccd1;
+      &:hover {
+        background: var(--pk-accent-hover);
+      }
     }
 
     .react-datepicker__day--outside-month {
-      color: rgba(68, 68, 68, 0.3);
+      color: var(--pk-text-muted);
+      opacity: 0.5;
     }
 
     .react-datepicker__month {
-      margin: 8px 0 0;
+      margin: 0;
     }
 
-    .react-datepicker__navigation--previous,
-    .react-datepicker__navigation--next {
+    .react-datepicker__navigation {
       outline: none;
+      top: 0;
     }
 
     .react-datepicker__navigation--previous {
@@ -484,16 +508,8 @@
       right: 0;
     }
 
-    .react-datepicker__navigation {
-      top: 0;
-    }
-
-    .react-datepicker__day {
-      outline: none;
-
-      &:hover {
-        border-radius: 0;
-      }
+    .react-datepicker__navigation-icon::before {
+      border-color: var(--pk-text-muted);
     }
 
     .pswp .pswp__img--placeholder {
