@@ -19,6 +19,8 @@
     --pk-accent-soft: #eef0ff;
     --pk-accent-text: #3730a3;
     --pk-danger: #d92d20;
+    --pk-close: #a3162b;
+    --pk-hover: rgba(15, 23, 42, 0.06);
     --pk-radius: 10px;
     --pk-radius-lg: 14px;
     --pk-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
@@ -58,6 +60,8 @@
     --pk-accent-soft: #26244a;
     --pk-accent-text: #c7c3ff;
     --pk-danger: #f97066;
+    --pk-close: #f0617a;
+    --pk-hover: rgba(255, 255, 255, 0.07);
     --pk-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --pk-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
 
@@ -176,6 +180,74 @@
       &:before {
         background: var(--pk-surface);
         box-shadow: -1px -1px 0 0 var(--pk-border);
+      }
+
+      // Menus inside popups: compact rounded rows with a soft hover
+      .ui.secondary.vertical.menu {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+
+        > .item {
+          align-items: center;
+          border-radius: 8px;
+          color: var(--pk-text-secondary);
+          display: flex;
+          font-size: 14px;
+          line-height: 20px;
+          margin: 1px 0;
+          padding: 8px 10px;
+
+          > .icon:not(.dropdown) {
+            color: var(--pk-text-muted);
+            float: none;
+            height: auto;
+            line-height: 1;
+            margin: 0 10px 0 0;
+          }
+
+          &:hover {
+            background: var(--pk-hover);
+            color: var(--pk-text);
+
+            > .icon:not(.dropdown) {
+              color: var(--pk-text);
+            }
+          }
+        }
+
+        > .active.item {
+          background: var(--pk-accent-soft);
+          color: var(--pk-accent-text);
+        }
+      }
+
+      .ui.divider,
+      hr {
+        border-color: var(--pk-border);
+      }
+
+      .ui.basic.button,
+      .ui.button:not(.primary):not(.positive):not(.negative):not(.icon) {
+        border-radius: 8px;
+      }
+
+      .ui.negative.button,
+      .ui.red.button {
+        background: var(--pk-danger);
+        border-radius: 8px;
+        color: #fff;
+      }
+
+      .ui.dropdown,
+      .ui.selection.dropdown {
+        border-radius: 8px;
+      }
+
+      .ui.input > input:focus,
+      .ui.form input:focus,
+      .ui.form textarea:focus {
+        box-shadow: 0 0 0 3px var(--pk-accent-soft);
       }
     }
 
